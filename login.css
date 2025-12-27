@@ -1,0 +1,218 @@
+/* ==========================================================================
+   1. GLOBAL VARIABLES & THEME
+   This section sets the blue and white colors for the entire auth process.
+   ========================================================================== */
+:root {
+    --primary-blue: #1e3a8a;   /* Deep Navy */
+    --accent-blue: #3b82f6;    /* Sky Blue */
+    --soft-blue: #dbeafe;      /* Light Blue background for cards */
+    --white: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+}
+
+/* Reset and base font settings */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; 
+}
+
+/* ==========================================================================
+   2. PAGE LAYOUT
+   The background uses a professional blue gradient.
+   ========================================================================== */
+.auth-page {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, #172554 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.auth-card {
+    background: var(--white);
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 30px;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   3. BRANDING & HEADER (Centered Structure)
+   This stacks: Back Arrow -> Brand Name -> Logo -> Welcome Text
+   ========================================================================== */
+.auth-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* The "Back" arrow button on login forms */
+.back-arrow {
+    width: 100%;
+    text-align: left;
+    color: var(--accent-blue);
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.back-arrow:hover {
+    text-decoration: underline;
+}
+
+.brand-name { 
+    font-size: 2.2rem; 
+    color: var(--primary-blue); 
+    margin-bottom: 5px; 
+}
+
+.brand-name span { 
+    color: var(--accent-blue); 
+    font-weight: 800; 
+}
+
+/* Circular Logo Container underneath text */
+.auth-image-container {
+    width: 85px; 
+    height: 85px;
+    background: var(--soft-blue);
+    border-radius: 50%;
+    margin: 10px 0 15px 0;
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    overflow: hidden; 
+    border: 2px solid #e2e8f0;
+}
+
+.auth-img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+}
+
+.auth-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   4. ROLE SELECTION GRID (4 Icons)
+   ========================================================================== */
+.role-selection-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.role-card {
+    background: var(--soft-blue);
+    padding: 25px 10px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    border: 2px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.role-card:hover {
+    background: var(--white);
+    border-color: var(--accent-blue);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.1);
+}
+
+.role-icon { 
+    font-size: 2rem; 
+}
+
+.role-card span { 
+    font-size: 0.85rem; 
+    font-weight: 700; 
+    color: var(--primary-blue); 
+}
+
+/* ==========================================================================
+   5. FORMS & INPUTS
+   ========================================================================== */
+.auth-form { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 12px; 
+    width: 100%; 
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.auth-form input:focus {
+    border-color: var(--accent-blue);
+    background: #fdfdfd;
+}
+
+/* Side-by-side inputs for Blood Group and DOB */
+.form-row { 
+    display: flex; 
+    gap: 10px; 
+}
+
+.main-btn {
+    background: var(--accent-blue);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.2);
+}
+
+.main-btn:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================================================
+   6. FOOTER (Create Account link)
+   ========================================================================== */
+.auth-footer { 
+    text-align: center; 
+    margin-top: 25px; 
+    padding-top: 20px; 
+    border-top: 1px solid #f1f5f9; 
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.link-text { 
+    color: var(--accent-blue); 
+    font-weight: 700; 
+    cursor: pointer; 
+    margin-left: 5px;
+}
+
+.link-text:hover {
+    text-decoration: underline;
+}

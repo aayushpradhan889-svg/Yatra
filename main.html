@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yatra Sathi | Biratnagar 3D Transit</title>
+    <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+    <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet" />
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-area">
+            <div class="logo-wrapper">
+                <img src="logo.png" alt="Logo" class="header-logo">
+            </div>
+            <h1>Yatra <span>Sathi</span></h1>
+        </div>
+        <div class="header-status">
+            <span class="pulse">●</span> Biratnagar Live
+        </div>
+    </header>
+
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="nav-links">
+                <button class="nav-btn active" onclick="showSection('dashboard')">🏠 Dashboard</button>
+                <button class="nav-btn" onclick="showSection('emergency')">🚨 Emergency</button>
+                <button class="nav-btn" onclick="showSection('traffic')">🚛 Traffic</button>
+                <button class="nav-btn" onclick="showSection('profile')">👤 Profile</button>
+            </div>
+            <button class="report-btn" onclick="alert('Report submitted to Biratnagar Transit Authority')">Report Issue</button>
+        </nav>
+
+        <main class="content-area">
+            <section class="route-planner-container">
+                <div class="search-card">
+                    <h3>Biratnagar Route Finder</h3>
+                    <div class="search-inputs-wrapper">
+                        <div class="input-box">
+                            <span>📍</span>
+                            <input type="text" id="from-loc" placeholder="From (e.g., Bargachhi)">
+                        </div>
+                        <div class="input-box">
+                            <span>🏁</span>
+                            <input type="text" id="to-loc" placeholder="To (e.g., Mahendra Chowk)">
+                        </div>
+                        <button class="action-btn" onclick="calculateRoute()">Find Route</button>
+                    </div>
+                </div>
+            </section>
+
+            <div id="dynamic-display">
+                </div>
+        </main>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
